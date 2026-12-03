@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ronald Ribeiro | Fotografia &amp; Estúdio</title>
+    <meta name="description" content="Ronald Ribeiro — fotógrafo com estúdio próprio em Juiz de Fora. Ensaios pessoais, retratos, gestantes, família e muito mais.">
+
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <header class="header" id="header">
+        <div class="container header__inner">
+            <a href="#inicio" class="logo">
+                Ronald <span>Ribeiro</span>
+            </a>
+
+            <nav class="nav" id="nav" aria-label="Navegação principal">
+                <ul class="nav__list">
+                    <li><a href="#inicio" class="nav__link">Início</a></li>
+                    <li><a href="#sobre" class="nav__link">Sobre</a></li>
+                    <li><a href="#servicos" class="nav__link">Ensaios</a></li>
+                    <li><a href="#galeria" class="nav__link">Galeria</a></li>
+                    <li><a href="#estudio" class="nav__link">Estúdio</a></li>
+                    <li><a href="#contato" class="nav__link">Contato</a></li>
+                </ul>
+                <a href="https://wa.me/5532988741129?text=Ol%C3%A1%20Ronald!%20Gostaria%20de%20agendar%20um%20ensaio."
+                   class="btn btn--primary nav__cta" target="_blank" rel="noopener">
+                    Agendar ensaio
+                </a>
+            </nav>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==================== HERO ==================== -->
+        <section class="hero" id="inicio">
+            <div class="hero__bg" style="background-image: url('https://picsum.photos/seed/ronald-hero/1920/1280');"></div>
+            <div class="hero__overlay"></div>
+
+            <div class="container hero__content">
+                <p class="eyebrow reveal">Fotografia &amp; Estúdio · Juiz de Fora</p>
+                <h1 class="hero__title reveal">
+                    Eternizando momentos<br>
+                    <em>com luz e sensibilidade</em>
+                </h1>
+                <p class="hero__text reveal">
+                    Ensaios autorais em estúdio próprio, pensados para revelar
+                    a sua melhor versão — com naturalidade, conforto e arte.
+                </p>
+                <div class="hero__actions reveal">
+                    <a href="https://wa.me/5532988741129?text=Ol%C3%A1%20Ronald!%20Gostaria%20de%20agendar%20um%20ensaio."
+                       class="btn btn--whatsapp" target="_blank" rel="noopener">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                        Fale comigo no WhatsApp
+                    </a>
+                    <a href="#galeria" class="btn btn--outline">Ver portfólio</a>
+                </div>
+            </div>
+
+            <a href="#sobre" class="hero__scroll" aria-label="Rolar para baixo">
+                <span></span>
+            </a>
+        </section>
+
+        <!-- ==================== SOBRE ==================== -->
+        <section class="section about" id="sobre">
+            <div class="container about__grid">
+                <div class="about__image reveal">
+                    <img src="https://picsum.photos/seed/ronald-perfil/800/1000" alt="Fotógrafo Ronald Ribeiro" loading="lazy">
+                    <div class="about__badge">
+                        <strong>+10</strong>
+                        <span>anos fotografando</span>
+                    </div>
+                </div>
+
+                <div class="about__content reveal">
+                    <p class="eyebrow">Sobre mim</p>
+                    <h2 class="section__title">Olá, eu sou <em>Ronald Ribeiro</em></h2>
+                    <p>
+                        Sou fotógrafo apaixonado por contar histórias através da luz.
+                        Cada ensaio é único: escuto você, entendo o que deseja transmitir
+                        e transformo isso em imagens que emocionam.
+                    </p>
+                    <p>
+                        No meu estúdio próprio você encontra um ambiente acolhedor,
+                        equipamentos profissionais e cenários versáteis — tudo para
+                        que você se sinta à vontade e o resultado seja incrível.
+                    </p>
+
+                    <ul class="stats">
+                        <li>
+                            <strong data-count="1500">0</strong>
+                            <span>Ensaios realizados</span>
+                        </li>
+                        <li>
+                            <strong data-count="98">0</strong>
+                            <span>% clientes satisfeitos</span>
+                        </li>
+                        <li>
+                            <strong data-count="12">0</strong>
+                            <span>Cenários no estúdio</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SERVIÇOS / ENSAIOS ==================== -->
+        <section class="section services" id="servicos">
+            <div class="container">
+                <header class="section__header reveal">
+                    <p class="eyebrow">O que eu faço</p>
+                    <h2 class="section__title">Tipos de <em>ensaio</em></h2>
+                </header>
+
+                <div class="services__grid">
+                    <article class="service-card reveal">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-user"></use></svg>
+                        </div>
+                        <h3>Ensaio Pessoal</h3>
+                        <p>Retratos que valorizam sua personalidade, ideais para redes sociais, presentes ou autoestima.</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-heart"></use></svg>
+                        </div>
+                        <h3>Gestante &amp; Família</h3>
+                        <p>Registros delicados de uma fase especial, com toda a família ou só a mamãe e o bebê.</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-briefcase"></use></svg>
+                        </div>
+                        <h3>Corporativo</h3>
+                        <p>Fotos profissionais para LinkedIn, sites e materiais da sua empresa, com iluminação de estúdio.</p>
+                    </article>
+
+                    <article class="service-card reveal">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-star"></use></svg>
+                        </div>
+                        <h3>Moda &amp; Book</h3>
+                        <p>Books para modelos, marcas e criadores de conteúdo, com direção de poses e produção.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GALERIA ==================== -->
+        <!--
+            Para trocar as fotos:
+            1. Coloque suas imagens nas pastas  images/pessoais/  e  images/estudio/
+            2. Troque o "src" de cada <img> pelo caminho da sua foto, ex: images/pessoais/foto1.jpg
+            3. O atributo data-category define em qual aba a foto aparece: "pessoais" ou "estudio"
+        -->
+        <section class="section gallery" id="galeria">
+            <div class="container">
+                <header class="section__header reveal">
+                    <p class="eyebrow">Portfólio</p>
+                    <h2 class="section__title">Minha <em>galeria</em></h2>
+                </header>
+
+                <div class="gallery__filters reveal" role="tablist" aria-label="Filtrar galeria">
+                    <button class="filter-btn is-active" data-filter="todas" role="tab" aria-selected="true">Todas</button>
+                    <button class="filter-btn" data-filter="pessoais" role="tab" aria-selected="false">Ensaios pessoais</button>
+                    <button class="filter-btn" data-filter="estudio" role="tab" aria-selected="false">Estúdio</button>
+                </div>
+
+                <div class="gallery__grid" id="galleryGrid">
+                    <!-- Ensaios pessoais -->
+                    <figure class="gallery__item" data-category="pessoais">
+                        <img src="https://picsum.photos/seed/rr-pessoal-1/800/1100" alt="Ensaio pessoal 1" loading="lazy">
+                        <figcaption>Ensaio pessoal</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="pessoais">
+                        <img src="https://picsum.photos/seed/rr-pessoal-2/800/600" alt="Ensaio pessoal 2" loading="lazy">
+                        <figcaption>Ensaio pessoal</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="pessoais">
+                        <img src="https://picsum.photos/seed/rr-pessoal-3/800/1000" alt="Ensaio pessoal 3" loading="lazy">
+                        <figcaption>Ensaio pessoal</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="pessoais">
+                        <img src="https://picsum.photos/seed/rr-pessoal-4/800/800" alt="Ensaio pessoal 4" loading="lazy">
+                        <figcaption>Ensaio pessoal</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="pessoais">
+                        <img src="https://picsum.photos/seed/rr-pessoal-5/800/1100" alt="Ensaio pessoal 5" loading="lazy">
+                        <figcaption>Ensaio pessoal</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="pessoais">
+                        <img src="https://picsum.photos/seed/rr-pessoal-6/800/600" alt="Ensaio pessoal 6" loading="lazy">
+                        <figcaption>Ensaio pessoal</figcaption>
+                    </figure>
+
+                    <!-- Estúdio -->
+                    <figure class="gallery__item" data-category="estudio">
+                        <img src="https://picsum.photos/seed/rr-estudio-1/800/600" alt="Foto de estúdio 1" loading="lazy">
+                        <figcaption>Estúdio</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="estudio">
+                        <img src="https://picsum.photos/seed/rr-estudio-2/800/1100" alt="Foto de estúdio 2" loading="lazy">
+                        <figcaption>Estúdio</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="estudio">
+                        <img src="https://picsum.photos/seed/rr-estudio-3/800/800" alt="Foto de estúdio 3" loading="lazy">
+                        <figcaption>Estúdio</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="estudio">
+                        <img src="https://picsum.photos/seed/rr-estudio-4/800/1000" alt="Foto de estúdio 4" loading="lazy">
+                        <figcaption>Estúdio</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="estudio">
+                        <img src="https://picsum.photos/seed/rr-estudio-5/800/600" alt="Foto de estúdio 5" loading="lazy">
+                        <figcaption>Estúdio</figcaption>
+                    </figure>
+                    <figure class="gallery__item" data-category="estudio">
+                        <img src="https://picsum.photos/seed/rr-estudio-6/800/1100" alt="Foto de estúdio 6" loading="lazy">
+                        <figcaption>Estúdio</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ESTÚDIO ==================== -->
+        <section class="section studio" id="estudio">
+            <div class="container studio__grid">
+                <div class="studio__content reveal">
+                    <p class="eyebrow">Estúdio próprio</p>
+                    <h2 class="section__title">Um espaço pensado <em>para você</em></h2>
+                    <p>
+                        Ambiente climatizado, camarim para produção, iluminação profissional
+                        e diversos fundos e cenários. Tudo preparado para que seu ensaio
+                        aconteça com conforto e liberdade criativa.
+                    </p>
+
+                    <ul class="features">
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            Iluminação profissional de estúdio
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            Camarim com espelho e iluminação
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            Fundos infinitos e cenários variados
+                        </li>
+                        <li>
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-check"></use></svg>
+                            Ambiente climatizado e acolhedor
+                        </li>
+                    </ul>
+
+                    <a href="https://wa.me/5532988741129?text=Ol%C3%A1%20Ronald!%20Quero%20conhecer%20o%20est%C3%BAdio%20e%20saber%20os%20valores."
+                       class="btn btn--whatsapp" target="_blank" rel="noopener">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                        Consultar valores
+                    </a>
+                </div>
+
+                <div class="studio__images reveal">
+                    <img src="https://picsum.photos/seed/rr-espaco-1/700/900" alt="Estúdio Ronald Ribeiro" loading="lazy">
+                    <img src="https://picsum.photos/seed/rr-espaco-2/700/900" alt="Cenário do estúdio" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CHAMADA (CTA) ==================== -->
+        <section class="cta">
+            <div class="container cta__inner reveal">
+                <h2>Pronto(a) para o seu <em>ensaio</em>?</h2>
+                <p>Me chame no WhatsApp e vamos planejar juntos cada detalhe.</p>
+                <a href="https://wa.me/5532988741129?text=Ol%C3%A1%20Ronald!%20Gostaria%20de%20agendar%20um%20ensaio."
+                   class="btn btn--whatsapp btn--lg" target="_blank" rel="noopener">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                    (32) 98874-1129
+                </a>
+            </div>
+        </section>
+
+        <!-- ==================== CONTATO + MAPA ==================== -->
+        <section class="section contact" id="contato">
+            <div class="container">
+                <header class="section__header reveal">
+                    <p class="eyebrow">Onde estou</p>
+                    <h2 class="section__title">Venha conhecer o <em>estúdio</em></h2>
+                </header>
+
+                <div class="contact__grid">
+                    <div class="contact__info reveal">
+                        <div class="contact__item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pin"></use></svg>
+                            <div>
+                                <h3>Endereço</h3>
+                                <p>Rua Almirante Barroso, 332<br>Juiz de Fora - MG<br>CEP: 36016-130</p>
+                            </div>
+                        </div>
+
+                        <div class="contact__item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+                            <div>
+                                <h3>WhatsApp</h3>
+                                <p>
+                                    <a href="https://wa.me/5532988741129" target="_blank" rel="noopener">+55 (32) 98874-1129</a>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact__item">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-clock"></use></svg>
+                            <div>
+                                <h3>Atendimento</h3>
+                                <p>Somente com hora marcada</p>
+                            </div>
+                        </div>
+
+                        <div class="contact__buttons">
+                            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Almirante+Barroso,+332,+Juiz+de+Fora+-+MG,+36016-130"
+                               class="btn btn--primary" target="_blank" rel="noopener">
+                                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-pin"></use></svg>
+                                Abrir no Google Maps
+                            </a>
+                            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Almirante+Barroso,+332,+Juiz+de+Fora+-+MG,+36016-130"
+                               class="btn btn--outline-dark" target="_blank" rel="noopener">
+                                Como chegar
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="contact__map reveal">
+                        <iframe
+                            src="https://www.google.com/maps?q=Rua+Almirante+Barroso,+332,+Juiz+de+Fora+-+MG,+36016-130&amp;output=embed"
+                            title="Localização do estúdio Ronald Ribeiro no Google Maps"
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== RODAPÉ ==================== -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a href="#inicio" class="logo">Ronald <span>Ribeiro</span></a>
+            <p>Rua Almirante Barroso, 332 · Juiz de Fora - MG · CEP 36016-130</p>
+            <p class="footer__copy">&copy; <span id="year"></span> Ronald Ribeiro Fotografia. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+    <a href="https://wa.me/5532988741129?text=Ol%C3%A1%20Ronald!%20Vim%20pelo%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es."
+       class="whatsapp-float" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-whatsapp"></use></svg>
+        <span class="whatsapp-float__tooltip">Fale comigo!</span>
+    </a>
+
+    <!-- ==================== LIGHTBOX ==================== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizar foto" hidden>
+        <button class="lightbox__close" id="lightboxClose" aria-label="Fechar">&times;</button>
+        <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Foto anterior">&#10094;</button>
+        <figure class="lightbox__figure">
+            <img id="lightboxImg" src="" alt="">
+            <figcaption id="lightboxCaption"></figcaption>
+        </figure>
+        <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Próxima foto">&#10095;</button>
+    </div>
+
+    <!-- ==================== ÍCONES SVG ==================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.43 9.43 0 0 1-4.8-1.32l-.35-.2-3.57.93.95-3.48-.22-.36a9.4 9.4 0 0 1-1.44-5.02c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.89.99 6.67 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.2-4.24 9.44-9.44 9.44zm8.04-17.48A11.3 11.3 0 0 0 12.04.7C5.77.7.67 5.8.67 12.06c0 2 .52 3.96 1.52 5.68L.57 23.65l6.05-1.59a11.33 11.33 0 0 0 5.42 1.38h.01c6.26 0 11.36-5.1 11.36-11.37 0-3.04-1.18-5.89-3.33-8.04z"/>
+        </symbol>
+        <symbol id="icon-pin" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21z"/>
+            <circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        </symbol>
+        <symbol id="icon-clock" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 7v5l3 2"/>
+        </symbol>
+        <symbol id="icon-check" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/>
+        </symbol>
+        <symbol id="icon-user" viewBox="0 0 24 24">
+            <circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/>
+        </symbol>
+        <symbol id="icon-briefcase" viewBox="0 0 24 24">
+            <rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path fill="none" stroke="currentColor" stroke-width="1.6" d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>
+        </symbol>
+        <symbol id="icon-star" viewBox="0 0 24 24">
+            <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>
+        </symbol>
+    </svg>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

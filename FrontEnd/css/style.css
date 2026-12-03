@@ -14,6 +14,9 @@
     --color-gold-dark: #a8854e;
     --color-whatsapp: #25d366;
     --color-whatsapp-dark: #1ebe5a;
+    --color-natal: #c62832;
+    --color-natal-dark: #8c1820;
+    --color-pine: #12261c;
 
     --font-serif: "Cormorant Garamond", Georgia, serif;
     --font-sans: "Inter", system-ui, -apple-system, sans-serif;
@@ -177,6 +180,26 @@ em {
     color: #fff;
 }
 
+.btn--natal {
+    background: var(--color-natal);
+    color: #fff;
+}
+
+.btn--natal:hover {
+    background: var(--color-natal-dark);
+    transform: translateY(-2px);
+}
+
+.btn--light {
+    background: #fff;
+    color: var(--color-natal-dark);
+}
+
+.btn--light:hover {
+    background: var(--color-light-alt);
+    transform: translateY(-2px);
+}
+
 .btn--lg {
     padding: 1.15rem 2.4rem;
     font-size: 1rem;
@@ -267,6 +290,44 @@ em {
     font-size: 0.75rem;
 }
 
+/* Destaque de Natal no menu */
+.nav__natal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.6rem 1.15rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-natal), var(--color-natal-dark));
+    border-radius: 50px;
+    animation: glow 2.2s infinite;
+    transition: var(--transition);
+}
+
+.nav__natal .icon {
+    width: 1em;
+    height: 1em;
+    color: #ffd166;
+}
+
+.nav__natal:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes glow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(198, 40, 50, 0.7);
+    }
+    70%,
+    100% {
+        box-shadow: 0 0 0 12px rgba(198, 40, 50, 0);
+    }
+}
+
 /* Botão hambúrguer */
 .menu-toggle {
     display: none;
@@ -344,6 +405,38 @@ em {
     padding-top: var(--header-height);
 }
 
+.hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.35rem 1.1rem 0.35rem 0.35rem;
+    margin-bottom: 1.6rem;
+    font-size: 0.88rem;
+    font-weight: 400;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50px;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: var(--transition);
+}
+
+.hero__badge:hover {
+    border-color: var(--color-gold);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.hero__badge-tag {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--color-natal);
+    border-radius: 50px;
+}
+
 .hero__title {
     font-family: var(--font-serif);
     font-weight: 400;
@@ -398,6 +491,267 @@ em {
         opacity: 0;
         transform: translateY(14px);
     }
+}
+
+/* =========================================================
+   NATAL (faixa na home + página do ensaio)
+   ========================================================= */
+.natal-tag {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--color-natal);
+    border-radius: 50px;
+    box-shadow: 0 6px 20px rgba(198, 40, 50, 0.45);
+}
+
+.countdown {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding: 0.7rem 1.3rem;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: var(--radius);
+}
+
+.countdown strong {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    font-weight: 600;
+    line-height: 1;
+    color: #ffd166;
+}
+
+/* Neve caindo */
+.snow,
+.snow::after {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(3px 3px at 20px 30px, #fff 50%, transparent 52%),
+        radial-gradient(2px 2px at 60px 110px, #fff 50%, transparent 52%),
+        radial-gradient(2px 2px at 110px 50px, #fff 50%, transparent 52%),
+        radial-gradient(3px 3px at 150px 160px, #fff 50%, transparent 52%),
+        radial-gradient(2px 2px at 180px 80px, #fff 50%, transparent 52%);
+    background-size: 200px 200px;
+    animation: snowfall 14s linear infinite;
+}
+
+.snow {
+    z-index: 1;
+    opacity: 0.55;
+}
+
+.snow::after {
+    content: "";
+    background-size: 320px 320px;
+    opacity: 0.6;
+    animation-duration: 22s;
+}
+
+@keyframes snowfall {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 40px 640px;
+    }
+}
+
+/* Cordão de luzes */
+.lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-around;
+    border-top: 2px solid rgba(0, 0, 0, 0.45);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.lights li {
+    --c: #ff4d4d;
+    position: relative;
+    width: 11px;
+    height: 18px;
+    margin-top: 8px;
+    border-radius: 50%;
+    background: var(--c);
+    box-shadow: 0 3px 16px 3px var(--c);
+    animation: twinkle 1.4s ease-in-out infinite alternate;
+}
+
+.lights li::before {
+    content: "";
+    position: absolute;
+    top: -6px;
+    left: 2px;
+    width: 7px;
+    height: 6px;
+    background: #333;
+    border-radius: 2px;
+}
+
+.lights li:nth-child(4n + 2) { --c: #ffd166; animation-delay: 0.35s; }
+.lights li:nth-child(4n + 3) { --c: #4ade80; animation-delay: 0.7s; }
+.lights li:nth-child(4n + 4) { --c: #60a5fa; animation-delay: 1.05s; }
+
+@keyframes twinkle {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0.35;
+        box-shadow: 0 3px 6px 0 var(--c);
+    }
+}
+
+/* Faixa de Natal na página inicial */
+.natal-banner {
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 0 6rem;
+    color: #fff;
+    background:
+        radial-gradient(circle at 85% 15%, rgba(255, 209, 102, 0.22), transparent 45%),
+        linear-gradient(135deg, #7a1018 0%, #4a0a10 55%, #1d0a0b 100%);
+}
+
+.natal-banner__grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.natal-banner__title {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(3rem, 7vw, 5rem);
+    line-height: 1;
+    margin-bottom: 1.4rem;
+}
+
+.natal-banner__title em {
+    color: #ffd166;
+}
+
+.natal-banner__text {
+    max-width: 520px;
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.natal-banner__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.natal-banner__photos {
+    position: relative;
+    display: block;
+    height: 480px;
+}
+
+.natal-banner__photos img {
+    position: absolute;
+    width: 52%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 8px solid #fff;
+    border-radius: 2px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+    transition: var(--transition);
+}
+
+.natal-banner__photos img:nth-child(1) {
+    top: 4%;
+    left: 0;
+    transform: rotate(-7deg);
+}
+
+.natal-banner__photos img:nth-child(2) {
+    top: 0;
+    right: 0;
+    transform: rotate(6deg);
+}
+
+.natal-banner__photos img:nth-child(3) {
+    bottom: 0;
+    left: 24%;
+    z-index: 1;
+    transform: rotate(-1deg);
+}
+
+.natal-banner__photos:hover img {
+    transform: rotate(0) scale(1.03);
+}
+
+/* Tema da página do ensaio de Natal */
+.page-natal .hero__overlay {
+    background: linear-gradient(
+        100deg,
+        rgba(74, 10, 16, 0.93) 0%,
+        rgba(74, 10, 16, 0.72) 50%,
+        rgba(15, 14, 13, 0.35) 100%
+    );
+}
+
+.page-natal .hero__title em {
+    color: #ffd166;
+}
+
+.page-natal .services {
+    position: relative;
+    background: var(--color-pine);
+}
+
+.page-natal .service-card {
+    background: #183226;
+}
+
+.page-natal .service-card:hover {
+    border-color: #ffd166;
+}
+
+.page-natal .service-card__icon {
+    color: #fff;
+    background: var(--color-natal);
+    border-color: var(--color-natal);
+}
+
+.page-natal .cta {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.25), transparent 55%),
+        linear-gradient(135deg, #7a1018, #3a080c);
+}
+
+.page-natal .cta__inner {
+    position: relative;
+    z-index: 2;
+}
+
+.page-natal .cta em {
+    color: #ffd166;
 }
 
 /* =========================================================
@@ -544,6 +898,10 @@ em {
 /* =========================================================
    GALERIA
    ========================================================= */
+.gallery--alt {
+    background: var(--color-light-alt);
+}
+
 .gallery__filters {
     display: flex;
     flex-wrap: wrap;
@@ -798,6 +1156,31 @@ em {
     gap: 0.75rem;
 }
 
+.social {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin: 0.5rem 0;
+}
+
+.social__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.85rem;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50px;
+    transition: var(--transition);
+}
+
+.social__link:hover {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+}
+
 .footer__copy {
     font-size: 0.8rem;
     color: rgba(255, 255, 255, 0.4);
@@ -1044,8 +1427,16 @@ em {
 
     .about__grid,
     .studio__grid,
-    .contact__grid {
+    .contact__grid,
+    .natal-banner__grid {
         grid-template-columns: 1fr;
+    }
+
+    .natal-banner__photos {
+        width: 100%;
+        max-width: 480px;
+        height: 420px;
+        margin: 0 auto;
     }
 
     .about__image {
@@ -1080,8 +1471,29 @@ em {
         font-size: 1.45rem;
     }
 
-    .hero__actions .btn {
+    .hero__actions .btn,
+    .natal-banner__actions .btn {
         width: 100%;
+    }
+
+    .hero__badge {
+        font-size: 0.8rem;
+    }
+
+    .natal-banner {
+        padding: 5rem 0 4rem;
+    }
+
+    .natal-banner__photos {
+        height: 320px;
+    }
+
+    .natal-banner__photos img {
+        border-width: 5px;
+    }
+
+    .lights li:nth-child(n + 11) {
+        display: none;
     }
 
     .about__image::before {

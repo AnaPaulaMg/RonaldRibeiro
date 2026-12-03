@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initCounters();
     initGallery();
     initLightbox();
+    initCountdown();
 
     document.getElementById("year").textContent = new Date().getFullYear();
 });
@@ -183,7 +184,10 @@ function initLightbox() {
     };
 
     const open = (item) => {
-        visibleItems = allItems.filter((el) => !el.classList.contains("is-hidden"));
+        // Navega apenas pelas fotos visíveis da mesma galeria
+        const grid = item.closest(".gallery__grid");
+        visibleItems = Array.from(grid.querySelectorAll(".gallery__item"))
+            .filter((el) => !el.classList.contains("is-hidden"));
         show(visibleItems.indexOf(item));
         lightbox.hidden = false;
         document.body.classList.add("no-scroll");
@@ -230,5 +234,27 @@ function initLightbox() {
         if (Math.abs(diff) > 50) {
             show(diff > 0 ? currentIndex - 1 : currentIndex + 1);
         }
+    });
+}
+
+/* ---------- Contagem regressiva para o Natal ---------- */
+function initCountdown() {
+    const elements = document.querySelectorAll("[data-countdown]");
+    if (!elements.length) return;
+
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    let christmas = new Date(now.getFullYear(), 11, 25);
+    if (today > christmas) christmas = new Date(now.getFullYear() + 1, 11, 25);
+
+    const days = Math.round((christmas - today) / 86400000);
+
+    let html;
+    if (days === 0) html = "Hoje é <strong>Natal</strong>!";
+    else if (days === 1) html = "Falta <strong>1</strong> dia para o Natal";
+    else html = `Faltam <strong>${days}</strong> dias para o Natal`;
+
+    elements.forEach((el) => {
+        el.innerHTML = html;
     });
 }

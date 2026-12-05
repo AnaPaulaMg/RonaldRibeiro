@@ -1,33 +1,29 @@
-/* =========================================================
-   Ronald Ribeiro — Fotografia & Estúdio
-   ========================================================= */
-
-/* ---------- Variáveis ---------- */
 :root {
-    --color-bg: #0f0e0d;
-    --color-bg-alt: #171513;
-    --color-light: #f6f2ec;
-    --color-light-alt: #ede6dc;
-    --color-text: #2a2622;
-    --color-muted: #8a8178;
-    --color-gold: #c8a46a;
-    --color-gold-dark: #a8854e;
+    --color-bg: #222a24;
+    --color-bg-alt: #2b342d;
+    --color-light: #f5f2ea;
+    --color-light-alt: #eae5da;
+    --color-text: #292d28;
+    --color-muted: #77796f;
+    --color-gold: #936848;
+    --color-gold-dark: #765239;
+    --color-accent-light: #d3b48e;
+    --color-olive: #7a8068;
     --color-whatsapp: #25d366;
     --color-whatsapp-dark: #1ebe5a;
-    --color-natal: #c62832;
-    --color-natal-dark: #8c1820;
-    --color-pine: #12261c;
+    --color-natal: #a45e49;
+    --color-natal-dark: #784334;
+    --color-pine: #23332a;
 
-    --font-serif: "Cormorant Garamond", Georgia, serif;
-    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+    --font-serif: "Instrument Serif", "Baskerville", Georgia, serif;
+    --font-sans: "DM Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
 
-    --radius: 4px;
+    --radius: 10px;
     --header-height: 80px;
     --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-    --shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+    --shadow: 0 24px 60px rgba(34, 42, 36, 0.14);
 }
 
-/* ---------- Reset ---------- */
 *,
 *::before,
 *::after {
@@ -43,9 +39,9 @@ html {
 
 body {
     font-family: var(--font-sans);
-    font-weight: 300;
+    font-weight: 400;
     font-size: 1rem;
-    line-height: 1.7;
+    line-height: 1.75;
     color: var(--color-text);
     background: var(--color-light);
     -webkit-font-smoothing: antialiased;
@@ -82,7 +78,16 @@ em {
     color: var(--color-gold);
 }
 
-/* ---------- Utilitários ---------- */
+.hero__title em,
+.hero .eyebrow,
+.services .eyebrow,
+.services .section__title em,
+.services .service-card__icon,
+.footer .logo span,
+.footer .social__link:hover {
+    color: var(--color-accent-light);
+}
+
 .container {
     width: 100%;
     max-width: 1200px;
@@ -91,7 +96,7 @@ em {
 }
 
 .section {
-    padding: 7rem 0;
+    padding: 7.5rem 0;
 }
 
 .section__header {
@@ -102,15 +107,16 @@ em {
 .section__title {
     font-family: var(--font-serif);
     font-weight: 500;
-    font-size: clamp(2.2rem, 5vw, 3.4rem);
-    line-height: 1.1;
+    font-size: clamp(2.6rem, 5.2vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
     margin-bottom: 1.5rem;
 }
 
 .eyebrow {
     font-size: 0.75rem;
     font-weight: 500;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-gold);
     margin-bottom: 1rem;
@@ -122,7 +128,6 @@ em {
     flex-shrink: 0;
 }
 
-/* ---------- Botões ---------- */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -131,9 +136,8 @@ em {
     padding: 0.95rem 1.8rem;
     font-size: 0.85rem;
     font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    border-radius: var(--radius);
+    letter-spacing: 0.02em;
+    border-radius: 999px;
     border: 1px solid transparent;
     transition: var(--transition);
     white-space: nowrap;
@@ -205,23 +209,19 @@ em {
     font-size: 1rem;
 }
 
-/* ---------- Logo ---------- */
 .logo {
     font-family: var(--font-serif);
     font-size: 1.7rem;
     font-weight: 500;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
     color: #fff;
 }
 
 .logo span {
     font-style: italic;
-    color: var(--color-gold);
+    color: var(--color-accent-light);
 }
 
-/* =========================================================
-   CABEÇALHO
-   ========================================================= */
 .header {
     position: fixed;
     inset: 0 0 auto 0;
@@ -231,7 +231,7 @@ em {
 }
 
 .header.is-scrolled {
-    background: rgba(15, 14, 13, 0.92);
+    background: rgba(34, 42, 36, 0.94);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
@@ -248,6 +248,7 @@ em {
     display: flex;
     align-items: center;
     gap: 2.5rem;
+    min-width: 0;
 }
 
 .nav__list {
@@ -259,7 +260,7 @@ em {
     position: relative;
     font-size: 0.85rem;
     font-weight: 400;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.03em;
     color: rgba(255, 255, 255, 0.85);
     transition: color var(--transition);
 }
@@ -271,7 +272,7 @@ em {
     bottom: -6px;
     width: 0;
     height: 1px;
-    background: var(--color-gold);
+    background: var(--color-accent-light);
     transition: width var(--transition);
 }
 
@@ -290,7 +291,6 @@ em {
     font-size: 0.75rem;
 }
 
-/* Destaque de Natal no menu */
 .nav__natal {
     display: inline-flex;
     align-items: center;
@@ -304,14 +304,14 @@ em {
     color: #fff;
     background: linear-gradient(135deg, var(--color-natal), var(--color-natal-dark));
     border-radius: 50px;
-    animation: glow 2.2s infinite;
+    animation: glow 3s infinite;
     transition: var(--transition);
 }
 
 .nav__natal .icon {
     width: 1em;
     height: 1em;
-    color: #ffd166;
+    color: #e5c99d;
 }
 
 .nav__natal:hover {
@@ -320,15 +320,14 @@ em {
 
 @keyframes glow {
     0% {
-        box-shadow: 0 0 0 0 rgba(198, 40, 50, 0.7);
+        box-shadow: 0 0 0 0 rgba(164, 94, 73, 0.65);
     }
     70%,
     100% {
-        box-shadow: 0 0 0 12px rgba(198, 40, 50, 0);
+        box-shadow: 0 0 0 12px rgba(164, 94, 73, 0);
     }
 }
 
-/* Botão hambúrguer */
 .menu-toggle {
     display: none;
     flex-direction: column;
@@ -360,9 +359,6 @@ em {
     transform: translateY(-8px) rotate(-45deg);
 }
 
-/* =========================================================
-   HERO
-   ========================================================= */
 .hero {
     position: relative;
     min-height: 100vh;
@@ -376,8 +372,11 @@ em {
 .hero__bg {
     position: absolute;
     inset: 0;
-    background-size: cover;
-    background-position: center;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(0.75) contrast(1.04);
     transform: scale(1.1);
     animation: heroZoom 18s ease-out forwards;
 }
@@ -393,9 +392,9 @@ em {
     inset: 0;
     background: linear-gradient(
         100deg,
-        rgba(15, 14, 13, 0.92) 0%,
-        rgba(15, 14, 13, 0.65) 50%,
-        rgba(15, 14, 13, 0.35) 100%
+        rgba(28, 35, 29, 0.9) 0%,
+        rgba(28, 35, 29, 0.62) 52%,
+        rgba(28, 35, 29, 0.24) 100%
     );
 }
 
@@ -403,6 +402,11 @@ em {
     position: relative;
     z-index: 2;
     padding-top: var(--header-height);
+}
+
+.hero__title,
+.hero__text {
+    max-width: 100%;
 }
 
 .hero__badge {
@@ -442,6 +446,7 @@ em {
     font-weight: 400;
     font-size: clamp(2.8rem, 7vw, 5.5rem);
     line-height: 1.05;
+    letter-spacing: -0.025em;
     margin-bottom: 1.5rem;
 }
 
@@ -493,21 +498,18 @@ em {
     }
 }
 
-/* =========================================================
-   NATAL (faixa na home + página do ensaio)
-   ========================================================= */
 .natal-tag {
     display: inline-block;
     padding: 0.4rem 1rem;
     margin-bottom: 1.4rem;
     font-size: 0.72rem;
     font-weight: 600;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.15em;
     text-transform: uppercase;
     color: #fff;
     background: var(--color-natal);
     border-radius: 50px;
-    box-shadow: 0 6px 20px rgba(198, 40, 50, 0.45);
+    box-shadow: 0 8px 24px rgba(93, 49, 39, 0.22);
 }
 
 .countdown {
@@ -528,10 +530,9 @@ em {
     font-size: 2.2rem;
     font-weight: 600;
     line-height: 1;
-    color: #ffd166;
+    color: #e5c99d;
 }
 
-/* Neve caindo */
 .snow,
 .snow::after {
     position: absolute;
@@ -568,7 +569,6 @@ em {
     }
 }
 
-/* Cordão de luzes */
 .lights {
     position: absolute;
     top: 0;
@@ -583,7 +583,7 @@ em {
 }
 
 .lights li {
-    --c: #ff4d4d;
+    --c: #c4785c;
     position: relative;
     width: 11px;
     height: 18px;
@@ -605,9 +605,9 @@ em {
     border-radius: 2px;
 }
 
-.lights li:nth-child(4n + 2) { --c: #ffd166; animation-delay: 0.35s; }
-.lights li:nth-child(4n + 3) { --c: #4ade80; animation-delay: 0.7s; }
-.lights li:nth-child(4n + 4) { --c: #60a5fa; animation-delay: 1.05s; }
+.lights li:nth-child(4n + 2) { --c: #dfc28e; animation-delay: 0.35s; }
+.lights li:nth-child(4n + 3) { --c: #91a085; animation-delay: 0.7s; }
+.lights li:nth-child(4n + 4) { --c: #a9b5a5; animation-delay: 1.05s; }
 
 @keyframes twinkle {
     from {
@@ -619,15 +619,14 @@ em {
     }
 }
 
-/* Faixa de Natal na página inicial */
 .natal-banner {
     position: relative;
     overflow: hidden;
     padding: 7rem 0 6rem;
     color: #fff;
     background:
-        radial-gradient(circle at 85% 15%, rgba(255, 209, 102, 0.22), transparent 45%),
-        linear-gradient(135deg, #7a1018 0%, #4a0a10 55%, #1d0a0b 100%);
+        radial-gradient(circle at 85% 15%, rgba(211, 180, 142, 0.18), transparent 45%),
+        linear-gradient(135deg, #344238 0%, #28382f 55%, #1e2a23 100%);
 }
 
 .natal-banner__grid {
@@ -648,7 +647,7 @@ em {
 }
 
 .natal-banner__title em {
-    color: #ffd166;
+    color: #e5c99d;
 }
 
 .natal-banner__text {
@@ -704,18 +703,23 @@ em {
     transform: rotate(0) scale(1.03);
 }
 
-/* Tema da página do ensaio de Natal */
 .page-natal .hero__overlay {
     background: linear-gradient(
         100deg,
-        rgba(74, 10, 16, 0.93) 0%,
-        rgba(74, 10, 16, 0.72) 50%,
-        rgba(15, 14, 13, 0.35) 100%
+        rgba(35, 51, 42, 0.92) 0%,
+        rgba(35, 51, 42, 0.72) 50%,
+        rgba(28, 35, 29, 0.3) 100%
     );
 }
 
 .page-natal .hero__title em {
-    color: #ffd166;
+    color: #e5c99d;
+}
+
+.page-natal .services .eyebrow,
+.page-natal .services .section__title em,
+.page-natal .service-card__icon {
+    color: #e5c99d;
 }
 
 .page-natal .services {
@@ -724,11 +728,11 @@ em {
 }
 
 .page-natal .service-card {
-    background: #183226;
+    background: #2d4035;
 }
 
 .page-natal .service-card:hover {
-    border-color: #ffd166;
+    border-color: #e5c99d;
 }
 
 .page-natal .service-card__icon {
@@ -741,8 +745,8 @@ em {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 50% 0%, rgba(255, 209, 102, 0.25), transparent 55%),
-        linear-gradient(135deg, #7a1018, #3a080c);
+        radial-gradient(circle at 50% 0%, rgba(211, 180, 142, 0.2), transparent 55%),
+        linear-gradient(135deg, #344238, #1e2a23);
 }
 
 .page-natal .cta__inner {
@@ -751,12 +755,9 @@ em {
 }
 
 .page-natal .cta em {
-    color: #ffd166;
+    color: #e5c99d;
 }
 
-/* =========================================================
-   SOBRE
-   ========================================================= */
 .about__grid {
     display: grid;
     grid-template-columns: 1fr 1.1fr;
@@ -774,13 +775,27 @@ em {
     object-fit: cover;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(211, 180, 142, 0.24), transparent 42%),
+        linear-gradient(145deg, #56604f, #28342c 72%);
+    animation: portraitFloat 7s ease-in-out infinite;
+}
+
+@keyframes portraitFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 .about__image::before {
     content: "";
     position: absolute;
     inset: -20px 20px 20px -20px;
-    border: 1px solid var(--color-gold);
+    border: 1px solid var(--color-olive);
     border-radius: var(--radius);
     z-index: -1;
 }
@@ -795,6 +810,17 @@ em {
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     text-align: center;
+    animation: badgeFloat 5s ease-in-out infinite;
+}
+
+@keyframes badgeFloat {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
 }
 
 .about__badge strong {
@@ -803,7 +829,7 @@ em {
     font-size: 2.6rem;
     font-weight: 500;
     line-height: 1;
-    color: var(--color-gold);
+    color: var(--color-accent-light);
 }
 
 .about__badge span {
@@ -814,35 +840,13 @@ em {
 
 .about__content p {
     margin-bottom: 1.2rem;
-    color: #5a534c;
+    color: #565b53;
 }
 
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-    padding-top: 2.5rem;
-    border-top: 1px solid var(--color-light-alt);
+.about__cta {
+    margin-top: 0.5rem;
 }
 
-.stats strong {
-    display: block;
-    font-family: var(--font-serif);
-    font-size: 2.6rem;
-    font-weight: 500;
-    line-height: 1;
-    color: var(--color-gold);
-}
-
-.stats span {
-    font-size: 0.8rem;
-    color: var(--color-muted);
-}
-
-/* =========================================================
-   SERVIÇOS
-   ========================================================= */
 .services {
     background: var(--color-bg);
     color: #fff;
@@ -857,9 +861,21 @@ em {
 .service-card {
     padding: 2.5rem 2rem;
     background: var(--color-bg-alt);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(234, 229, 218, 0.1);
     border-radius: var(--radius);
     transition: var(--transition);
+}
+
+.services__grid .service-card:nth-child(2) {
+    transition-delay: 80ms;
+}
+
+.services__grid .service-card:nth-child(3) {
+    transition-delay: 160ms;
+}
+
+.services__grid .service-card:nth-child(4) {
+    transition-delay: 240ms;
 }
 
 .service-card:hover {
@@ -875,7 +891,8 @@ em {
     margin-bottom: 1.5rem;
     border: 1px solid var(--color-gold);
     border-radius: 50%;
-    color: var(--color-gold);
+    color: var(--color-accent-light);
+    border-color: rgba(211, 180, 142, 0.55);
 }
 
 .service-card__icon svg {
@@ -885,19 +902,16 @@ em {
 
 .service-card h3 {
     font-family: var(--font-serif);
-    font-size: 1.6rem;
+    font-size: 1.8rem;
     font-weight: 500;
     margin-bottom: 0.75rem;
 }
 
 .service-card p {
     font-size: 0.92rem;
-    color: rgba(255, 255, 255, 0.65);
+    color: rgba(245, 242, 234, 0.72);
 }
 
-/* =========================================================
-   GALERIA
-   ========================================================= */
 .gallery--alt {
     background: var(--color-light-alt);
 }
@@ -933,7 +947,6 @@ em {
     color: #fff;
 }
 
-/* Layout em colunas (estilo "masonry") */
 .gallery__grid {
     column-count: 3;
     column-gap: 1.25rem;
@@ -947,6 +960,7 @@ em {
     border-radius: var(--radius);
     cursor: zoom-in;
     animation: fadeIn 0.5s ease;
+    transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .gallery__item.is-hidden {
@@ -976,6 +990,11 @@ em {
     transform: scale(1.06);
 }
 
+.gallery__item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+}
+
 .gallery__item:hover figcaption {
     opacity: 1;
     transform: translateY(0);
@@ -992,9 +1011,6 @@ em {
     }
 }
 
-/* =========================================================
-   ESTÚDIO
-   ========================================================= */
 .studio {
     background: var(--color-light-alt);
 }
@@ -1007,7 +1023,7 @@ em {
 }
 
 .studio__content > p {
-    color: #5a534c;
+    color: #565b53;
     margin-bottom: 2rem;
 }
 
@@ -1045,33 +1061,29 @@ em {
     margin-top: 3rem;
 }
 
-/* =========================================================
-   CTA
-   ========================================================= */
 .cta {
     padding: 6rem 0;
-    background:
-        linear-gradient(rgba(15, 14, 13, 0.85), rgba(15, 14, 13, 0.85)),
-        url("https://picsum.photos/seed/rr-cta/1920/800") center / cover fixed;
+    background: linear-gradient(rgba(34, 42, 36, 0.86), rgba(34, 42, 36, 0.86));
     color: #fff;
     text-align: center;
 }
 
 .cta h2 {
     font-family: var(--font-serif);
-    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-size: clamp(2.6rem, 5.2vw, 4rem);
     font-weight: 400;
     margin-bottom: 0.75rem;
 }
 
+.cta em {
+    color: var(--color-accent-light);
+}
+
 .cta p {
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(245, 242, 234, 0.78);
     margin-bottom: 2.2rem;
 }
 
-/* =========================================================
-   CONTATO + MAPA
-   ========================================================= */
 .contact__grid {
     display: grid;
     grid-template-columns: 1fr 1.5fr;
@@ -1108,7 +1120,7 @@ em {
 }
 
 .contact__item p {
-    color: #5a534c;
+    color: #565b53;
 }
 
 .contact__item a:hover {
@@ -1138,15 +1150,16 @@ em {
     filter: grayscale(0.3) contrast(1.05);
 }
 
-/* =========================================================
-   RODAPÉ
-   ========================================================= */
 .footer {
     padding: 3.5rem 0 6rem;
     background: var(--color-bg);
     color: rgba(255, 255, 255, 0.6);
     text-align: center;
     font-size: 0.9rem;
+}
+
+.footer .logo {
+    margin-bottom: 0.5rem;
 }
 
 .footer__inner {
@@ -1177,7 +1190,7 @@ em {
 }
 
 .social__link:hover {
-    color: var(--color-gold);
+    color: var(--color-accent-light);
     border-color: var(--color-gold);
 }
 
@@ -1186,13 +1199,10 @@ em {
     color: rgba(255, 255, 255, 0.4);
 }
 
-/* =========================================================
-   BOTÃO FLUTUANTE WHATSAPP
-   ========================================================= */
 .whatsapp-float {
     position: fixed;
     right: 1.5rem;
-    bottom: 1.5rem;
+    bottom: max(1.5rem, env(safe-area-inset-bottom));
     z-index: 90;
     display: grid;
     place-items: center;
@@ -1257,9 +1267,6 @@ em {
     }
 }
 
-/* =========================================================
-   LIGHTBOX
-   ========================================================= */
 .lightbox {
     position: fixed;
     inset: 0;
@@ -1337,9 +1344,6 @@ em {
     border-color: var(--color-gold);
 }
 
-/* =========================================================
-   ANIMAÇÃO AO ROLAR
-   ========================================================= */
 .reveal {
     opacity: 0;
     transform: translateY(40px);
@@ -1369,11 +1373,6 @@ em {
     }
 }
 
-/* =========================================================
-   RESPONSIVO
-   ========================================================= */
-
-/* Tablets e notebooks pequenos */
 @media (max-width: 1024px) {
     .services__grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1385,7 +1384,6 @@ em {
     }
 }
 
-/* Menu mobile */
 @media (max-width: 900px) {
     .menu-toggle {
         display: flex;
@@ -1397,6 +1395,8 @@ em {
         flex-direction: column;
         justify-content: center;
         gap: 2.5rem;
+        overflow-y: auto;
+        padding: calc(var(--header-height) + 1rem) 1.5rem max(2rem, env(safe-area-inset-bottom));
         background: var(--color-bg);
         opacity: 0;
         visibility: hidden;
@@ -1409,9 +1409,9 @@ em {
     }
 
     .nav__list {
+        gap: clamp(1rem, 3vh, 1.6rem);
         flex-direction: column;
         align-items: center;
-        gap: 1.6rem;
     }
 
     .nav__link {
@@ -1448,19 +1448,15 @@ em {
         column-count: 2;
     }
 
-    .cta {
-        background-attachment: scroll;
-    }
 }
 
-/* Celulares */
 @media (max-width: 600px) {
     :root {
         --header-height: 68px;
     }
 
     .section {
-        padding: 4.5rem 0;
+        padding: clamp(3.75rem, 12vw, 4.5rem) 0;
     }
 
     .container {
@@ -1476,8 +1472,27 @@ em {
         width: 100%;
     }
 
+    .hero__title {
+        font-size: clamp(2.35rem, 11vw, 3.5rem);
+    }
+
+    .hero__title br {
+        display: none;
+    }
+
+    .hero__title em {
+        display: block;
+    }
+
+    .hero__text,
+    .natal-banner__text {
+        font-size: 1rem;
+    }
+
     .hero__badge {
         font-size: 0.8rem;
+        max-width: 100%;
+        flex-wrap: wrap;
     }
 
     .natal-banner {
@@ -1500,22 +1515,32 @@ em {
         inset: -12px 12px 12px -12px;
     }
 
+    .about__grid {
+        gap: 2.5rem;
+    }
+
     .about__badge {
         right: 0.75rem;
         bottom: 0.75rem;
         padding: 1rem 1.2rem;
     }
 
-    .stats {
-        gap: 0.75rem;
-    }
-
-    .stats strong {
-        font-size: 2rem;
-    }
-
     .services__grid {
-        grid-template-columns: 1fr;
+        gap: 0.85rem;
+    }
+
+    .service-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .service-card__icon {
+        width: 48px;
+        height: 48px;
+        margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+        font-size: 1.35rem;
     }
 
     .gallery__grid {
@@ -1545,7 +1570,7 @@ em {
 
     .whatsapp-float {
         right: 1rem;
-        bottom: 1rem;
+        bottom: max(1rem, env(safe-area-inset-bottom));
         width: 56px;
         height: 56px;
     }
@@ -1562,5 +1587,24 @@ em {
         top: auto;
         bottom: 1.5rem;
         transform: none;
+    }
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding: 0 1rem;
+    }
+
+    .services__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero__badge {
+        gap: 0.45rem;
+        padding-right: 0.75rem;
+    }
+
+    .gallery__grid {
+        column-gap: 0.5rem;
     }
 }

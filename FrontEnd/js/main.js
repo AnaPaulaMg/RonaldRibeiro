@@ -1,13 +1,8 @@
-/* =========================================================
-   Ronald Ribeiro — Fotografia & Estúdio
-   ========================================================= */
-
 document.addEventListener("DOMContentLoaded", () => {
     initHeader();
     initMobileMenu();
     initActiveLink();
     initReveal();
-    initCounters();
     initGallery();
     initLightbox();
     initCountdown();
@@ -15,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("year").textContent = new Date().getFullYear();
 });
 
-/* ---------- Cabeçalho muda ao rolar ---------- */
 function initHeader() {
     const header = document.getElementById("header");
 
@@ -27,7 +21,6 @@ function initHeader() {
     window.addEventListener("scroll", update, { passive: true });
 }
 
-/* ---------- Menu mobile ---------- */
 function initMobileMenu() {
     const toggle = document.getElementById("menuToggle");
     const nav = document.getElementById("nav");
@@ -44,12 +37,10 @@ function initMobileMenu() {
         setOpen(!nav.classList.contains("is-open"));
     });
 
-    // Fecha o menu ao clicar em um link
     nav.querySelectorAll("a").forEach((link) => {
         link.addEventListener("click", () => setOpen(false));
     });
 
-    // Fecha com a tecla Esc
     document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && nav.classList.contains("is-open")) {
             setOpen(false);
@@ -57,7 +48,6 @@ function initMobileMenu() {
     });
 }
 
-/* ---------- Destaca o link da seção visível ---------- */
 function initActiveLink() {
     const links = document.querySelectorAll(".nav__link");
     const sections = document.querySelectorAll("main section[id]");
@@ -79,7 +69,6 @@ function initActiveLink() {
     sections.forEach((section) => observer.observe(section));
 }
 
-/* ---------- Animação ao aparecer na tela ---------- */
 function initReveal() {
     const elements = document.querySelectorAll(".reveal");
 
@@ -98,46 +87,6 @@ function initReveal() {
     elements.forEach((el) => observer.observe(el));
 }
 
-/* ---------- Contadores animados ---------- */
-function initCounters() {
-    const counters = document.querySelectorAll("[data-count]");
-
-    const animate = (el) => {
-        const target = Number(el.dataset.count);
-        const duration = 1800;
-        const start = performance.now();
-
-        const step = (now) => {
-            const progress = Math.min((now - start) / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = Math.floor(eased * target).toLocaleString("pt-BR");
-
-            if (progress < 1) {
-                requestAnimationFrame(step);
-            } else {
-                el.textContent = target.toLocaleString("pt-BR");
-            }
-        };
-
-        requestAnimationFrame(step);
-    };
-
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    animate(entry.target);
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.6 }
-    );
-
-    counters.forEach((counter) => observer.observe(counter));
-}
-
-/* ---------- Filtro da galeria ---------- */
 function initGallery() {
     const buttons = document.querySelectorAll(".filter-btn");
     const items = document.querySelectorAll(".gallery__item");
@@ -160,7 +109,6 @@ function initGallery() {
     });
 }
 
-/* ---------- Lightbox (foto ampliada) ---------- */
 function initLightbox() {
     const lightbox = document.getElementById("lightbox");
     const image = document.getElementById("lightboxImg");
@@ -184,10 +132,13 @@ function initLightbox() {
     };
 
     const open = (item) => {
-        // Navega apenas pelas fotos visíveis da mesma galeria
         const grid = item.closest(".gallery__grid");
         visibleItems = Array.from(grid.querySelectorAll(".gallery__item"))
-            .filter((el) => !el.classList.contains("is-hidden"));
+            .filter((el) => {
+                const image = el.querySelector("img");
+                return !el.classList.contains("is-hidden") && image?.getAttribute("src");
+            });
+        if (!visibleItems.includes(item)) return;
         show(visibleItems.indexOf(item));
         lightbox.hidden = false;
         document.body.classList.add("no-scroll");
@@ -207,12 +158,10 @@ function initLightbox() {
     btnPrev.addEventListener("click", () => show(currentIndex - 1));
     btnNext.addEventListener("click", () => show(currentIndex + 1));
 
-    // Fecha ao clicar fora da foto
     lightbox.addEventListener("click", (event) => {
         if (event.target === lightbox) close();
     });
 
-    // Navegação pelo teclado
     document.addEventListener("keydown", (event) => {
         if (lightbox.hidden) return;
 
@@ -221,7 +170,6 @@ function initLightbox() {
         if (event.key === "ArrowRight") show(currentIndex + 1);
     });
 
-    // Deslizar no celular
     let touchStartX = 0;
 
     lightbox.addEventListener("touchstart", (event) => {
@@ -237,7 +185,6 @@ function initLightbox() {
     });
 }
 
-/* ---------- Contagem regressiva para o Natal ---------- */
 function initCountdown() {
     const elements = document.querySelectorAll("[data-countdown]");
     if (!elements.length) return;
